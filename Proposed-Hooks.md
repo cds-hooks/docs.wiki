@@ -91,7 +91,7 @@ and what it returns.)
 ```
 
 ---
-### `admit-discharge-transfer-update`
+### `admit-discharge-transfer-create`
 
 **Purpose**: Inform an external CDS service that the user is preparing to ADT (admit, transfer or discharge).
 
