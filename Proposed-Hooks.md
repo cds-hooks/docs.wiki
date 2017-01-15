@@ -79,7 +79,7 @@ and what it returns.)
 ---
 ### `triage-update`
 
-**Purpose**: This hooks informs an external CDS service that a user has created or updated triage status.
+**Purpose**: This hook informs an external CDS service that a user has created or updated triage status.
 
 **Contextual data**: Required Patient
 
@@ -93,7 +93,7 @@ and what it returns.)
 ---
 ### `admit-discharge-transfer-create`
 
-**Purpose**: Inform an external CDS service that the user is preparing to ADT (admit, transfer or discharge).
+**Purpose**: This hook informs an external CDS service that the user is preparing to ADT (admit, transfer or discharge).
 
 **Contextual data**: Required Patient, ADT event is being initiated
 
@@ -107,7 +107,7 @@ and what it returns.)
 
 ### `patient-problem-list-update`
 
-**Purpose**: Inform an external CDS service that a user has created or updated conditions on the patient problem list.
+**Purpose**: This hook informs an external CDS service that a user has created or updated a patient problem list.
 
 **Contextual data**: Required Patient, Problems List (conditions) 
 
@@ -121,7 +121,7 @@ and what it returns.)
 
 ### `chief-complaint-create`
 
-**Purpose**: Inform an external CDS service that a user has created or updated a chief-complaint.
+**Purpose**: This hook informs an external CDS service that a user has created or updated a chief-complaint.
 
 **Contextual data**: Required Patient, Chief complaint
 
