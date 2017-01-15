@@ -76,19 +76,31 @@ and what it returns.)
   "resource": {Example of contextual data}
 }
 ```
+---
 ### `triage-update`
 
 **Purpose**: This hooks informs an external CDS service that a user has created or updated triage status.
 
 **Contextual data**: Required Patient
 
+```
+{
+  "name": "context",
+  "resource": {Example of contextual data}
+}
+```
+
+---
 ### `admit-discharge-transfer-update`
 
 **Purpose**: Inform an external CDS service that the user is preparing to ADT (admit, transfer or discharge).
 
 **Contextual data**: Required Patient, ADT event is being initiated
 
-
-
-
+```
+{
+  "name": "context",
+  "resource": {Example of contextual data}
+}
+```
 
