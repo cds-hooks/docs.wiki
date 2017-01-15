@@ -103,6 +103,7 @@ and what it returns.)
   "resource": {Example of contextual data}
 }
 ```
+```
 
 ### `patient-problem-list-update`
 
@@ -115,6 +116,7 @@ and what it returns.)
   "name": "context",
   "resource": {Example of contextual data}
 }
+```
 ```
 
 ### `chief-complaint-create`
