@@ -77,7 +77,7 @@ and what it returns.)
 }
 ```
 ---
-### `triage-create`
+### `triage-update`
 
 **Purpose**: This hooks informs an external CDS service that a user has created or updated triage status.
 
@@ -104,9 +104,9 @@ and what it returns.)
 }
 ```
 
-### `patient-problem-list-create`
+### `patient-problem-list-update`
 
-**Purpose**: Inform an external CDS service that a user has created, updated conditions on the patient problem list.
+**Purpose**: Inform an external CDS service that a user has created or updated conditions on the patient problem list.
 
 **Contextual data**: Required Patient, Problems List (conditions) 
 
