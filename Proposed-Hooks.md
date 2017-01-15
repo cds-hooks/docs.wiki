@@ -76,7 +76,7 @@ and what it returns.)
   "resource": {Example of contextual data}
 }
 ```
----
+```
 ### `triage-update`
 
 **Purpose**: This hooks informs an external CDS service that a user has created or updated triage status.
@@ -90,7 +90,7 @@ and what it returns.)
 }
 ```
 
----
+```
 ### `admit-discharge-transfer-create`
 
 **Purpose**: Inform an external CDS service that the user is preparing to ADT (admit, transfer or discharge).
