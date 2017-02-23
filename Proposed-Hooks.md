@@ -131,3 +131,10 @@ and what it returns.)
   "resource": {Example of contextual data}
 }
 ```
+## `careplan-create`
+
+**Purpose**:  Inform an external CDS service that the user is in the process of creating a new care plan for the patient and solicit feedback about this patient.
+**Contextual data**:  None required beyond default context.
+
+```
+
