@@ -137,4 +137,15 @@ and what it returns.)
 
 **Contextual data**:  None required beyond default context.
 
+### `lab-report-view`
 
+**Purpose**: This hook informs an external CDS service that a user has elected to view a lab report.
+
+**Contextual data**: A Relative Resource Link to the Diagnostic Report the user would like to view
+
+```
+{
+  "name": "context",
+  "resource": DiagnosticReport/123
+}
+```
