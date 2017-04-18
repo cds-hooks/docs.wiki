@@ -44,6 +44,8 @@ and what it returns.)
 
 **Contextual data**:  None required beyond default context.
 
+---
+
 ### `lab-report-view`
 
 **Purpose**: This hook informs an external CDS service that a user has elected to view a lab report.
@@ -56,6 +58,7 @@ and what it returns.)
   "resource": DiagnosticReport/123
 }
 ```
+---
 
 ### `chief-complaint-create`
 
@@ -151,7 +154,6 @@ and what it returns.)
   "resource": {Example of contextual data}
 }
 ```
-
 ---
 
 
