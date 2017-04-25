@@ -10,5 +10,5 @@ Base URL: http://hooks.fhir.me:8082
 
 | Hook | Id | Description |
 | :--- | :- | :---------- |
-| patient-view | patient-hello-world | Simply echoes 'Hello ' + the patient's name ([source code here](https://github.com/cds-hooks/cds-hooks-rx-app/blob/master/mock-cds-backend/patient.js)) |
-| medication-prescribe | cms-price-check | Provides pricing information about a prescription in-progress ([source code here](https://github.com/cds-hooks/cds-hooks-rx-app/blob/master/mock-cds-backend/prices.js)). |
+| `patient-view` | `patient-hello-world` | Simply echoes "Hello " + the patient's name ([source code here](https://github.com/cds-hooks/cds-hooks-rx-app/blob/master/mock-cds-backend/patient.js)) |
+| `medication-prescribe` | `cms-price-check` | Provides pricing information about a prescription in-progress ([source code here](https://github.com/cds-hooks/cds-hooks-rx-app/blob/master/mock-cds-backend/prices.js)). |
