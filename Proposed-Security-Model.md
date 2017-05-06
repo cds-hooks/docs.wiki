@@ -34,4 +34,6 @@ It is also assumed that CDS Services are configured by the EHR via some offline 
 
 The CDS Service must be able to trust that the EHR organization invoking its decision support is authorized to do so. This is often to ensure that the EHR organization has licensed the decision support service.
 
-This is an [outstanding question for SMART apps as well](https://github.com/smart-on-fhir/smart-on-fhir.github.io/issues/133) and bears further discussion. Ideally, we should leverage the approach taken by SMART here in CDS Hooks.
+This is an [outstanding question for SMART apps as well](https://github.com/smart-on-fhir/smart-on-fhir.github.io/issues/133) and bears further discussion. While it would be ideal to leverage the approach taken by SMART here in CDS Hooks, the security model is different here. In SMART on FHIR, the SMART app is responsible for initiating the call to the authorization server which results in trust being established with the EHR organization. In CDS Hooks, the CDS Service is being invoked by the EHR and as such, trust of any values supplied by the EHR cannot be made without some other means of verification.
+
+❓ This is an outstanding issue that needs further discussion and a concrete proposal.
