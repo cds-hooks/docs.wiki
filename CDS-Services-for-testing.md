@@ -28,3 +28,11 @@ Base URL: http://35.164.120.63:9000
 | Hook | Id | Description |
 | :--- | :- | :---------- |
 | `patient-view` | `mcg-remedy-access` | Returns a SMART app link ([sample curl](https://gist.github.com/vadi2/26804a366f588f0b902341102fac8fb7)) |
+
+### ClinicalKey
+
+Base URL: https://apps.clinicalkey.com/
+
+| Hook | Id | Description |
+| :--- | :- | :---------- |
+| `patient-view` | `zika-hook` | Returns a SMART app link ([sample curl](https://gist.github.com/vadi2/434e44aa75ec0062407a46936b684911)) |
