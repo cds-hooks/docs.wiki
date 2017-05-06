@@ -37,3 +37,33 @@ The CDS Service must be able to trust that the EHR organization invoking its dec
 This is an [outstanding question for SMART apps as well](https://github.com/smart-on-fhir/smart-on-fhir.github.io/issues/133) and bears further discussion. While it would be ideal to leverage the approach taken by SMART here in CDS Hooks, the security model is different here. In SMART on FHIR, the SMART app is responsible for initiating the call to the authorization server which results in trust being established with the EHR organization. In CDS Hooks, the CDS Service is being invoked by the EHR and as such, trust of any values supplied by the EHR cannot be made without some other means of verification.
 
 ❓ This is an outstanding issue that needs further discussion and a concrete proposal.
+
+As an initial proposal, we'd like to consider a model where the EHR generates a signed `ehr_id_token` as part of the CDS Hooks Request. The token would take the same form as the Authentication JWT in SMART's Backend Services specification, with small tweaks to clarify that the EHR is acting in the "client" role. The EHR creates a JWT with each of the following claims, signed using the EHR's private key (as published via OpenID Connect discovery):
+
+<table class="table">
+  <thead>
+    <th colspan="3">Authentication JWT Claims</th>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>iss</code></td>
+      <td><span class="label label-success">required</span></td>
+      <td>The EHR's FHIR Service endpoint URL</td>
+    </tr>
+    <tr>
+      <td><code>aud</code></td>
+      <td><span class="label label-success">required</span></td>
+      <td>The CDS Service endpoint that is being called by the EHR</td>
+    </tr>
+    <tr>
+      <td><code>exp</code></td>
+      <td><span class="label label-success">required</span></td>
+      <td>Expiration time integer for this authentication JWT, expressed in seconds since the "Epoch" (1970-01-01T00:00:00Z UTC). This time MUST be no more than five minutes in the future.</td>
+    </tr>
+    <tr>
+      <td><code>jti</code></td>
+      <td><span class="label label-success">required</span></td>
+      <td>A nonce string value that uniquely identifies this authentication JWT.</td>
+    </tr>
+  </tbody>
+</table>
