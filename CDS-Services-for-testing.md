@@ -31,8 +31,16 @@ Base URL: http://35.164.120.63:9000
 
 ### ClinicalKey
 
-Base URL: https://apps.clinicalkey.com/
+Base URL: https://apps.clinicalkey.com
 
 | Hook | Id | Description |
 | :--- | :- | :---------- |
 | `patient-view` | `zika-hook` | Returns a SMART app link ([sample curl](https://gist.github.com/vadi2/434e44aa75ec0062407a46936b684911)) |
+
+### Oridashi
+
+Base URL: http://oridashiquickhooks.azurewebsites.net/cds
+
+| Hook | Id | Description |
+| :--- | :- | :---------- |
+| `patient-view` | `redbook-7` | Returns a SMART app link ([sample curl](https://gist.github.com/vadi2/27caf936d9b8ee44e06c292991f51678)) |
