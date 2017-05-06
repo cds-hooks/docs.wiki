@@ -17,4 +17,5 @@ We are seeking community feedback on the following issues during the Connectatho
 - [What does a 'success' card represent? (#24)](https://github.com/cds-hooks/docs/issues/24)
 - [Add CDS Service logo/icon? (#34)](https://github.com/cds-hooks/docs/issues/34)
 - [What Markdown flavor and/or restrictions should be applied? (#33)](https://github.com/cds-hooks/docs/issues/33)
+- [Context as a list of FHIR Resources (#36)](https://github.com/cds-hooks/docs/issues/36)
 - [Document use of Last-Modified HTTP response header on Discovery to indicate when changes last occurred (#38)](https://github.com/cds-hooks/docs/issues/38)
