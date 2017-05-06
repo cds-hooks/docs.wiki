@@ -42,7 +42,7 @@ As an initial proposal, we'd like to consider a model where the EHR generates a 
 
 <table class="table">
   <thead>
-    <th colspan="3">Authentication JWT Claims</th>
+    <th colspan="3">EHR ID Token JWT Claims</th>
   </thead>
   <tbody>
     <tr>
