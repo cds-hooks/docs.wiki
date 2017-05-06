@@ -38,7 +38,7 @@ This is an [outstanding question for SMART apps as well](https://github.com/smar
 
 ❓ This is an outstanding issue that needs further discussion and a concrete proposal.
 
-As an initial proposal, we'd like to consider a model where the EHR generates a signed `ehr_id_token` as part of the CDS Hooks Request. The token would take the same form as the Authentication JWT in [SMART's Backend Services specification](http://docs.smarthealthit.org/authorization/backend-services/), with small tweaks to clarify that the EHR is acting in the "client" role. The EHR creates a JWT with each of the following claims, signed using the EHR's private key (as published via OpenID Connect discovery):
+As an initial proposal, we'd like to consider a model where the EHR generates a signed `ehr_id_token` as part of the CDS Hooks Request. The token would take the same form as the Authentication JWT in [SMART's Backend Services specification](http://docs.smarthealthit.org/authorization/backend-services/), with small tweaks to clarify that the EHR is acting in the "client" role. The EHR creates a JWT with each of the following claims, signed using the EHR's private key:
 
 <table class="table">
   <thead>
@@ -67,3 +67,5 @@ As an initial proposal, we'd like to consider a model where the EHR generates a 
     </tr>
   </tbody>
 </table>
+
+❓ Should the "issuer" be the EHR's FHIR Server URL, or a URL determined by the EHR's authorization server? If it's the authorization server, we need to make sure the CDS Service has a way to learn/verify id (e.g. by adding an "issuer" extension to the EHR's Conformance statement). If it's the FHIR Server, we need to make sure the public key can be discovered by the CDS Service (e.g. by adding a "public key" extension to the Conformance statement).
