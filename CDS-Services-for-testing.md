@@ -17,5 +17,10 @@ Base URL: https://staging.rxcheck.com
 
 | Hook | Id | Description |
 | :--- | :- | :---------- |
-| `patient-view` | `pds/patient"` | Returns a warning card ([sample curl](https://gist.github.com/vadi2/5baf92f921c44ac67f6cac5db31faf39)) |
+| `patient-view` | `pds/patient` | Returns a warning card ([sample curl](https://gist.github.com/vadi2/5baf92f921c44ac67f6cac5db31faf39)) |
 
+Base URL: http://35.164.120.63:9000
+
+| Hook | Id | Description |
+| :--- | :- | :---------- |
+| `patient-view` | `mcg-remedy-access` | Returns a SMART app link ([sample curl](https://gist.github.com/vadi2/26804a366f588f0b902341102fac8fb7)) |
