@@ -21,7 +21,7 @@ Base URL: https://staging.rxcheck.com
 | :--- | :- | :---------- |
 | `patient-view` | `pds/patient` | Returns a warning card ([sample curl](https://gist.github.com/vadi2/5baf92f921c44ac67f6cac5db31faf39)) |
 
-### Furore
+### MCG Care
 
 Base URL: http://35.164.120.63:9000
 
