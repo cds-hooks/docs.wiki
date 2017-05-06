@@ -38,7 +38,7 @@ This is an [outstanding question for SMART apps as well](https://github.com/smar
 
 ❓ This is an outstanding issue that needs further discussion and a concrete proposal.
 
-As an initial proposal, we'd like to consider a model where the EHR generates a signed `ehr_id_token` as part of the CDS Hooks Request. The token would take the same form as the Authentication JWT in SMART's Backend Services specification, with small tweaks to clarify that the EHR is acting in the "client" role. The EHR creates a JWT with each of the following claims, signed using the EHR's private key (as published via OpenID Connect discovery):
+As an initial proposal, we'd like to consider a model where the EHR generates a signed `ehr_id_token` as part of the CDS Hooks Request. The token would take the same form as the Authentication JWT in [SMART's Backend Services specification](http://docs.smarthealthit.org/authorization/backend-services/), with small tweaks to clarify that the EHR is acting in the "client" role. The EHR creates a JWT with each of the following claims, signed using the EHR's private key (as published via OpenID Connect discovery):
 
 <table class="table">
   <thead>
