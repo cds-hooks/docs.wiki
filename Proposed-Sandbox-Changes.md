@@ -1,5 +1,7 @@
 This page catalogues ideas for CDS Hooks Sandbox changes. Each one of these will be spun out into Github issues with much more detail. This page serves as an quick place to capture / solicit ideas.
 
+* Push to master deploys automatically
+
 * Rename from "CDS Hooks Demo" -> "CDS Hooks Sandbox". Change url accordingly (sandbox.cds-hooks.org)
 
 * Default the initial view to the `patient-view` hook page. This more closely matches EHR workflow (the user starts by opening a chart) [JM: I like this. Can we think of an interesting `patient-view` service to include by default?]
