@@ -8,6 +8,14 @@ There are several concerns regarding security within CDS Hooks:
 
 Each of these concerns is covered below.
 
+# EHR trust of CDS Services
+
+The EHR must be able to trust the CDS Services that it invokes. TLS is the means of establishing this type of trust with a CDS Service deployed to a TLS protected base URL. The EHR should use a standard means of verifying identity and trust to this endpoint (see [rfc 5280](https://tools.ietf.org/html/rfc5280) and [rfc 6125](https://tools.ietf.org/html/rfc6125)).
+
+It is also assumed that CDS Services are configured by the EHR via some offline process according to the business rules and practices of both the EHR and CDS Service organizations.
+
+ℹ️ At the January 2017 Connectathon in San Antonio, TX, a significant number of CDS Hooks track participants representing both EHRs and CDS Service providers met in a breakout session and discussed this approach. The group reached consensus on the above proposal.
+
 # CDS Service access to the EHR FHIR server
 
 The CDS Service is able to use the FHIR server of the EHR to obtain any additional data it needs in order to perform its decision support. As the CDS Service is executing on behalf of a user, it is important that the data the CDS Service has access to is under the same restrictions/authorization as the current user.
@@ -19,14 +27,6 @@ In SMART on FHIR, the SMART app is responsible for requesting an access token ea
 By putting the burden on the EHRs to obtain this access token, it is left to the EHR to manage this cost appropriately. Given the authorization server and EHR are controlled by the same organization, it is assumed the EHR is in a much better position to implement strategies to both obtain and manage access tokens in a performant manner in a model like CDS Hooks.
 
 Unlike SMART apps, CDS Services should treat access tokens as transient tokens used during the course of a single evaluation of decision support.
-
-ℹ️ At the January 2017 Connectathon in San Antonio, TX, a significant number of CDS Hooks track participants representing both EHRs and CDS Service providers met in a breakout session and discussed this approach. The group reached consensus on the above proposal.
-
-# EHR trust of CDS Services
-
-The EHR must be able to trust the CDS Services that it invokes. TLS is the means of establishing this type of trust with a CDS Service deployed to a TLS protected base URL. The EHR should use a standard means of verifying identity and trust to this endpoint (see [rfc 5280](https://tools.ietf.org/html/rfc5280) and [rfc 6125](https://tools.ietf.org/html/rfc6125)).
-
-It is also assumed that CDS Services are configured by the EHR via some offline process according to the business rules and practices of both the EHR and CDS Service organizations.
 
 ℹ️ At the January 2017 Connectathon in San Antonio, TX, a significant number of CDS Hooks track participants representing both EHRs and CDS Service providers met in a breakout session and discussed this approach. The group reached consensus on the above proposal.
 
