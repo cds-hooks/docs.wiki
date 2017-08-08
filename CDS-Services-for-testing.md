@@ -44,3 +44,11 @@ Base URL: http://oridashiquickhooks.azurewebsites.net/cds
 | Hook | Id | Description |
 | :--- | :- | :---------- |
 | `patient-view` | `redbook-7` | Returns a SMART app link ([sample curl](https://gist.github.com/vadi2/27caf936d9b8ee44e06c292991f51678)) |
+
+### HSPC Bilirubin CDS Hook
+
+Base URL: https://bilirubin-cdshooks.hspconsortium.org
+
+| Hook | Id | Description |
+| :--- | :- | :---------- |
+| `patient-view` | `bilirubin-cds-hook` | Returns a SMART app link for the HSPC Bilirubin Risk Chart app.|
