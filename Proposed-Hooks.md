@@ -156,4 +156,18 @@ and what it returns.)
 ```
 ---
 
+---
+
+### `observation-input`
+
+**Purpose**: This hook informs an external CDS service that an observation has been input.  A use case is to provide the clinician, upon return of a card from the CDS, with a warning that the observation is concerning or warrants follow-up investigation.
+
+**Contextual data**: Patient, Observation
+
+```
+{
+  "name": "context",
+  "resource": {Example of contextual data}
+}
+```
 
