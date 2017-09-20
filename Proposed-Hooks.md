@@ -169,3 +169,19 @@ and what it returns.)
 }
 ```
 
+---
+
+### `medication-select`
+
+**Purpose**: Provide CDS to suggest a dosageInstruction for a selected medication.  This hook would be similar to medication-prescribe, but unlike medication-prescribe, medication-select wouldn't require a dosageInstruction.
+
+**Contextual data**: The context would include a partial MedicationRequest, which would contain a medicationCodeableConcept, but not a dosageInstruction.  The CDS service would suggest a dosageInstruction.
+
+```
+{
+  "name": "context",
+  "resource": {Example of contextual data}
+}
+```
+
+---
