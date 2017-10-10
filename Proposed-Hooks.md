@@ -185,3 +185,18 @@ and what it returns.)
 ```
 
 ---
+
+### `encounter-complete`
+
+**Purpose**: This hook informs an external CDS service that an encounter has been completed and the patient chart is being committed/closed by a clinical user.
+
+**Contextual data**: Patient, Encounter
+
+```
+{
+  "name": "context",
+  "resource": {Example of contextual data}
+}
+```
+
+---
