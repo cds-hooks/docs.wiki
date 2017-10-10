@@ -200,3 +200,17 @@ and what it returns.)
 ```
 
 ---
+
+### `lab-report-create`
+
+**Purpose**: This hook informs an external CDS service that a new lab report has been received/entered in the EHR. The hook may be triggered by a system process without any associated user action. The card response of the CDS service may be entered in a queue of alerts or information messages to be reviewed by hospital personnel at later time depending on their criticality.
+
+**Contextual data**: A Relative Resource Link to the Diagnostic Report
+
+```
+{
+  "name": "context",
+  "resource": DiagnosticReport/123
+}
+```
+---
