@@ -1,3 +1,7 @@
+# Latest [Security Model](https://github.com/cds-hooks/docs/wiki/Proposed-Security-Model) in the CDS Hooks Specification
+
+Material here for historical reference **only**.
+
 # Overview
 
 There are several concerns regarding security within CDS Hooks:
