@@ -8,3 +8,5 @@ Targeting a 1.0 release this year and an HL7 ballot in January, with the followi
 1. HL7 Working Group meeting in New Orleans
 
 As part of this release, we're also planning to switch from Slate to Mk-docs for the documentation framework.
+
+If the CDS Hooks project is unable to ballot in December for any reason a 1.0 stand alone outside of HL7 will be published for additional comment. 
