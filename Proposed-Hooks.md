@@ -213,4 +213,20 @@ and what it returns.)
   "resource": DiagnosticReport/123
 }
 ```
+
+---
+
+### `procedure-complete`
+
+**Purpose**: This hook informs an external CDS service that a new procedure has been recorded as completed in the EHR.
+
+**Contextual data**: A Relative Resource Link to the Procedure 
+
+```
+{
+  "name": "context",
+  "resource": Procedure/123
+}
+```
+
 ---
