@@ -60,4 +60,4 @@ Base URL: http://cds2.interopion.com
 
 | Hook | Id | Description |
 | :--- | :- | :---------- |
-| `patient-view` | `bp-centiles` | Returns a SMART app link for the BP Centiles app.|
+| `patient-view` | `hypertension` | Returns a SMART app link for the BP Centiles app.|
