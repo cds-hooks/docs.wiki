@@ -4,7 +4,7 @@ The following CDS services are available for public testing and exploration.
 
 # CDS Services
 
-### CDS Hooks Examples
+### CDS Service Examples
 
 Base URL: http://hooks.fhir.me:8082
 
@@ -45,10 +45,19 @@ Base URL: http://oridashiquickhooks.azurewebsites.net/cds
 | :--- | :- | :---------- |
 | `patient-view` | `redbook-7` | Returns a SMART app link ([sample curl](https://gist.github.com/vadi2/27caf936d9b8ee44e06c292991f51678)) |
 
-### HSPC Bilirubin CDS Hook
+### HSPC Bilirubin CDS Service
 
 Base URL: https://bilirubin-cdshooks.hspconsortium.org
 
 | Hook | Id | Description |
 | :--- | :- | :---------- |
 | `patient-view` | `bilirubin-cds-hook` | Returns a SMART app link for the HSPC Bilirubin Risk Chart app.|
+
+
+### BP Centiles
+
+Base URL: http://cds2.interopion.com
+
+| Hook | Id | Description |
+| :--- | :- | :---------- |
+| `patient-view` | `bp-centiles` | Returns a SMART app link for the BP Centiles app.|
