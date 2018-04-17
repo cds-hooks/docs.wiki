@@ -5,9 +5,9 @@ This document describes a set of extensions to CDS Hooks, which enable complex i
 3. Overrides
 
 ## 1. User Decision Fulfillment
-Currently, there is no way for the CDS Service to ask the EMR to execute actions selected by the user through the CDS App. However, it’s very likely that in some situations the CDS Service will want the provider to interact with their app (to ask questions, present more options, etc) and that those interactions will result in provider decisions. Therefore, CDS Service needs a way to communicate provider choices back to the EMR.
+In some situations, the CDS Service wants the provider to interact with their app before responding with a suggestion (ex. to ask questions, present more options, etc). Furthermore, those interactions can result in provider decisions (ex. provider chooses to add an order). Therefore, CDS Service needs a way to communicate provider decisions back to the EMR.
 
-Related to this issue, CDS apps are currently linked to in the same way any other reference link may be linked to, via an entry in the `Links` section. And though specific links can be tagged as “`smart`” (which prompts the EMR to provide SMART context to the app), CDS Service can't tell the EMR that a valid action to a given suggestion card is launching a CDS app.
+Related to this issue, CDS Service cannot tell the EMR that a valid action to a given suggestion card is launching a CDS app. This is especially true if launching the app is not the only choice (ex. "remove order" OR "provide more information"). This is because apps are currently linked to in the same way any reference links are, via an entry in the `Links` section.
 
 ### Proposed solution
 Diagram below describes the solution:
@@ -46,7 +46,7 @@ In order to support an app launch as an action, a new type of action called “`
 Currently, there is no way for a CDS Service to signal to the EMR that a given action should be executed immediately, without having to prompt the provider.
 
 ### Proposed solution
-Allow CDS Service return actions as a top level response. If actions are returned, the EMR would execute them without notifying the provider.
+Allow CDS Service return actions as a top level response. If actions are returned, the EMR would execute them without notifying the provider. Note that this solution uses the same approach as the one above (array of `actions` to be executed by the EMR), just in a different context.
 
 For example, a Radiology appropriateness CDS Service may decide that a given imaging order is appropriate. It needs to mark the order as such, but does not need to interrupt the provider. It can return an action to update the order with necessary metadata and have the EMR execute the update automatically:
 ```javascript
@@ -282,7 +282,7 @@ A PAMA compliant solution has to support the following requirements:
 2. EMR triggers “**sign-order**” hook and invokes CDSM
    - Request **context** contains the proposed order
 3. CDSM responds with suggestion card containing:
-   - “**launchApp**” action 
+   - “**launch-app**” action 
 4. EMR or provider launches CDSM app
 5. Provider is asked additional questions
 6. CDSM app presents a recommendation to the provider. Depending on the recommendation, provider may select one or more actions.
