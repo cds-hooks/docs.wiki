@@ -12,7 +12,7 @@ Related to this issue, CDS apps are currently linked to in the same way any othe
 ### Proposed solution
 Diagram below describes the solution:
 
-<TODO>
+![User Fulfillment Flow](http://tatiyants.com/downloads/user-fulfillment-flow.png)
 
 1. CDS Service responds with a link card
 2. EMR launches the CDS App in a container and provides it a JavaScript object (`CdsHooks`). This object implements a special method done([actions]) which allows the CDS Service to request the EMR to execute a set of actions (ex. “Remove order”).
