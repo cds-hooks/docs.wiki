@@ -304,14 +304,15 @@ A PAMA compliant solution has to support the following requirements:
 5. Provider is asked additional questions
 6. CDSM app presents a recommendation to the provider. Depending on the recommendation, provider may select one or more actions.
 7. CDSM app communicates provider decisions to EMR via `CdsHooks.done([actions])` callback.
+8. EMR notifies CDSM via analytics callback.
 
 ### Use Case 4: Order Appropriate
-1. Provider signs imaging order
+1. Provider signs imaging order.
 2. EMR triggers “**sign-order**” hook and invokes CDSM
    - Request **context** contains the proposed order
 3. CDSM responds with card containing:
    - “**update**” action containing the resource for the **proposed** order with the following details:
       - **CDS Session Id** (via “`procedureRequest-authorizationId`” extension)
       - **Appropriateness Rating** (via “`procedureRequest-appropriatenessRating`” extension). The value will indicate that the order is rated as appropriate.
-4. EMR executes the “**update**” action
-5. EMR notifies CDSM via analytics callback
+4. EMR executes the “**update**” action.
+5. EMR notifies CDSM via analytics callback.
