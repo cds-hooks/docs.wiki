@@ -5,20 +5,22 @@ This document describes a set of extensions to CDS Hooks, which enable complex i
 3. Overrides
 
 ## 1. User Decision Fulfillment
-In some situations, the CDS Service wants the provider to interact with their app before responding with a suggestion (ex. to ask questions, present more options, etc). Furthermore, those interactions can result in provider decisions (ex. provider chooses to add an order). Therefore, CDS Service needs a way to communicate provider decisions back to the EMR.
+In some situations, the CDS Service wants the provider to interact with its app before giving guidance (ex. to ask clarifying questions, present more options, etc). Furthermore, those interactions can result in provider decisions (ex. provider chooses to add an order). Therefore, CDS Service needs a way to communicate provider decisions back to the EMR and have those decisions be executed.
 
 Related to this issue, CDS Service cannot tell the EMR that a valid action to a given suggestion card is launching a CDS app. This is especially true if launching the app is not the only choice (ex. "remove order" OR "provide more information"). This is because apps are currently linked to in the same way any reference links are, via an entry in the `Links` section.
 
 ### Proposed solution
 Diagram below describes the solution:
 
-![User Fulfillment Flow](http://tatiyants.com/downloads/user-fulfillment-flow.png)
+![User Decision Fulfillment Flow](http://tatiyants.com/downloads/cds-hooks-user-decision-fulfillment-flow.png)
 
-1. CDS Service responds with a link card
-2. EMR launches the CDS App in a container and provides it a JavaScript object (`CdsHooks`). This object implements a special method done([actions]) which allows the CDS Service to request the EMR to execute a set of actions (ex. “Remove order”).
-3. Once CDS App completes the interaction with the user, it calls `CdsHooks.done([actions])` and the EMR does whatever is necessary internally to fulfill those actions.
+1. After EMR notification, CDS Service responds with a **link card**.
+2. EMR launches the CDS App in a container and provides it a JavaScript object (`CdsHooks`). This object implements a special method `done([actions])` which allows the CDS Service to ask the EMR to execute a set of actions (ex. “Remove order”).
+3. Once CDS App completes the interaction with the user, it calls `CdsHooks.done([actions])` 
+4. EMR does whatever is necessary internally to fulfill those actions.
+5. EMR notifies CDS service via **analytics endpoint** that actions were executed. If CDS service does not receive a pingback, it will assume that actions were **not executed**.
 
-In order to support an app launch as an action, a new type of action called “`launch-app`” is defined. If a link marked with this type is launched, the EMR will know to supply the `CdsHooks` object to the container for that link:
+In order to support an app launch as an action, a new type of action called `launch-app` is defined. If a link marked with this type is launched, the EMR will supply the `CdsHooks` object to the container for that link.
 
 ```javascript
 “card”: {
@@ -46,8 +48,15 @@ In order to support an app launch as an action, a new type of action called “`
 Currently, there is no way for a CDS Service to signal to the EMR that a given action should be executed immediately, without having to prompt the provider.
 
 ### Proposed solution
-Allow CDS Service return actions as a top level response. If actions are returned, the EMR would execute them without notifying the provider. Note that this solution uses the same approach as the one above (array of `actions` to be executed by the EMR), just in a different context.
+Allow CDS Service to return actions as a top level response. If actions are returned, the EMR should execute them without notifying the provider. Note that this solution uses the same approach as the one above (array of `actions` to be executed by the EMR), just in a different context:
 
+![System Only Notification Flow](http://tatiyants.com/downloads/cds-hooks-system-only-notification-flow.png)
+
+1. After EMR notification, CDS Service responds with `actions` array.
+2. EMR executes those actions without notifying the user.
+3. EMR notifies CDS service via **analytics endpoint** that actions were executed. If CDS service does not receive a pingback, it will assume that actions were **not executed**.
+
+#### Potential Uses
 For example, a Radiology appropriateness CDS Service may decide that a given imaging order is appropriate. It needs to mark the order as such, but does not need to interrupt the provider. It can return an action to update the order with necessary metadata and have the EMR execute the update automatically:
 ```javascript
 {
@@ -78,9 +87,9 @@ For example, a Radiology appropriateness CDS Service may decide that a given ima
 }
 ```
 
-Note that actions can be returned concurrently with suggestion cards. In this example, if a CDS Service wants to rate a currently proposed order as inappropriate AND propose two actions (“switch order” and “remove order”), it would respond with the action to update the order + suggestion cards to give the user additional recommendations. 
+Actions can also be returned concurrently with suggestion cards. Expanding on the example above, if a CDS Service wants to rate a currently proposed order as inappropriate AND propose two suggestions to the user (“switch order” and “remove order”), it would respond with the action to update the order + suggestion cards.
 
-The EMR would execute the action immediately (thereby marking the currently proposed order as inappropriate) and present other cards to the user. If the user decides to ignore all cards, currently proposed order would remain marked as inappropriate. Alternatively, if the user decides to follow one of the other recommendations, the proposed order would go away, thereby eliminating the update already executed.
+The EMR would execute the action immediately (thereby marking the currently proposed order as inappropriate) and present the suggestion cards to the user. If the user decides to ignore all cards, currently proposed order would remain marked as inappropriate. Alternatively, if the user decides to follow one of the suggestions, the proposed order would go away.
 
 ```javascript
 {
@@ -171,7 +180,15 @@ The EMR would execute the action immediately (thereby marking the currently prop
 Currently, CDS Service cannot give the provider an option to override a recommendation, either from a list of options or with a free text comment.
 
 ### Proposed Solution
-Introduce a top level object in the Card called override. This object would have an array of `reason` objects with a `label` and a `uuid` (to be used for analytics post-backs). Furthermore, the object would have a `freeTextAllowed` flag which would signal to the EMR that the user should be given the option of entering a comment as a valid override.
+Introduce a top level object in the `card` called `override`. This object would have an array of `reason` objects with a `label` and a `uuid` (to be used for analytics post-backs). Furthermore, the object would have a `freeTextAllowed` flag which would signal to the EMR that the user should be given the option of entering a comment as a valid override:
+
+![Overrides Flow](http://tatiyants.com/downloads/cds-hooks-override-flow.png)
+
+1. After EMR notification, CDS Service responds with a **card** that contains an `overrject.
+2. EMR presents the card to the user with both **actions** and **overrides**. Note that there may be multiple overrides + free text comment.
+3. User **selects** an override reason.
+4. EMR notifies CDS service via **analytics endpoint** that an override reason was given by the user or POSTs back free text comment.
+
 
 ```javascript
 "card": {
@@ -188,17 +205,17 @@ Introduce a top level object in the Card called override. This object would have
 
 
 # Use Case: Radiology Appropriateness
-CDS Hooks extensions proposed above can be leveraged to implement a valid Radiology Appropriateness solution.
+CDS Hooks extensions proposed above can be leveraged to implement a comprehensive Radiology Appropriateness solution.
 
 As part of Protecting Access to Medicare Act (PAMA), Center for Medicare and Medicaid Services (CMS) will require all advanced imaging orders to be rated for appropriateness by a certified CDS Mechanism (**CDSM**) before submitting for payment to Medicare. Guidelines used for this purpose are known as Appropriateness Use Criteria (**AUCs**) and are provided by a CMS-approved organization called Provider Led Entity (**PLE**).
 
 A PAMA compliant solution has to support the following requirements:
 
-* Imaging orders must be rated before the order is signed
-* CDSM recommendations cannot be ignored by the provider
-* CDSM can recommend both removal and switching of orders (from inappropriate to appropriate)
-* Provider must be able to override the recommendation in emergency scenarios or when the clinical scenario for the proposed imaging order is not covered by the AUCs implemented by the CDSM
-* CDSM must annotate order as a result with CDS Session Id, Appropriateness Score, and other details (ex. reason for exam)
+- Imaging orders must be rated before the order is signed
+- CDSM recommendations cannot be ignored by the provider
+- CDSM can recommend both removal and switching of orders (from inappropriate to appropriate)
+- Provider must be able to override the recommendation in emergency scenarios or when the clinical scenario for the proposed imaging order is not covered by the AUCs implemented by the CDSM
+- CDSM must annotate order as a result with CDS Session Id, Appropriateness Score, and other details (ex. reason for exam)
 
 
 ## PAMA Use Cases
