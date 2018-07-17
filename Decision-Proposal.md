@@ -222,11 +222,11 @@ A PAMA compliant solution has to support the following requirements:
 
 | # | Description | Action(s) | Requires user interaction |
 | --- | --- | --- | --- |
-| 1 | CDSM **can rate** proposed order based on available data and determines that the order is **inappropriate**. **No alternatives** are available. | <ul><li>**Remove** order</li><li>**Update** order (rated as _inappropriate_)</li></ul> | Yes |
-| 2a | CDSM **can rate** proposed order based on available data and determines that the order is **inappropriate**. CDSM can also **recommend a valid alternative**. | <ul><li>**Remove** order</li><li>**Switch** (add + remove) order</li><li> **Update** order (rated as _inappropriate_)</li></ul> | Yes |
-| 2b | CDSM **can rate** proposed order based on available data and determines that the order is **appropriate**. CDSM can also **recommend a valid alternative**. | <ul><li>**Remove** order</li><li>**Switch** (add + remove) order</li><li>**Update** order (rated as _appropriate_)</li></ul> | Yes |
-| 3 | CDSM **cannot rate** proposed order based on available data. More information is needed from the provider before rating can be done | **Launch** App | Yes |
-| 4 | CDSM **can rate** proposed order based on available data and determines that order is **appropriate**. | **Update** order (rated as _appropriate_) | No |
+| 1 | CDSM **can rate** the proposed order based on available data and determines that the order is **inappropriate**. **No alternatives** are available. | <ul><li>**Remove** order</li><li>**Update** order (rated as _inappropriate_)</li></ul> | Yes |
+| 2a | CDSM **can rate** the proposed order based on available data and determines that the order is **inappropriate**. CDSM can also **recommend a valid alternative**. | <ul><li>**Remove** order</li><li>**Switch** (add + remove) order</li><li> **Update** order (rated as _inappropriate_)</li></ul> | Yes |
+| 2b | CDSM **can rate** the proposed order based on available data and determines that the order is **appropriate**. CDSM can also **recommend a valid alternative**. | <ul><li>**Switch** (add + remove) order</li><li>**Update** order (rated as _appropriate_)</li></ul> | Yes |
+| 3 | CDSM **cannot rate** the proposed order based on available data. More information is needed from the provider before the order can be rated. | **Launch** App | Yes |
+| 4 | CDSM **can rate** proposed order based on available data and determines that order is **appropriate**. No alternatives exist. | **Update** order (rated as _appropriate_) | No |
 
 
 
