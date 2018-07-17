@@ -281,8 +281,6 @@ A PAMA compliant solution has to support the following requirements:
          - **CDS Session Id** (via `“procedureRequest-authorizationId”` extension)
          - **Appropriateness Rating** (via “`procedureRequest-appropriatenessRating`” extension). The value will indicate that the order is rated as **appropriate**.
    - Suggestions:
-      - “**Remove Order**” with the following:
-         - “**delete**” action for the proposed order
       - “**Switch Order**” with the following:
          - “**delete**” action for the proposed order
          - “**create**” action containing a **resource** for a **new order** with the following details:
@@ -306,7 +304,7 @@ A PAMA compliant solution has to support the following requirements:
 7. CDSM app communicates provider decisions to EMR via `CdsHooks.done([actions])` callback.
 8. EMR notifies CDSM via analytics callback.
 
-### Use Case 4: Order Appropriate
+### Use Case 4: Order Appropriate, No Alternatives
 1. Provider signs imaging order.
 2. EMR triggers “**sign-order**” hook and invokes CDSM
    - Request **context** contains the proposed order
