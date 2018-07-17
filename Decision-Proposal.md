@@ -215,7 +215,7 @@ A PAMA compliant solution has to support the following requirements:
 - CDSM recommendations cannot be ignored by the provider
 - CDSM can recommend both removal and switching of orders (from inappropriate to appropriate)
 - Provider must be able to override the recommendation in emergency scenarios or when the clinical scenario for the proposed imaging order is not covered by the AUCs implemented by the CDSM
-- CDSM must annotate order as a result with CDS Session Id, Appropriateness Score, and other details (ex. reason for exam)
+- CDSM must annotate the proposed order with CDS Session Id, Appropriateness Score, and other details (ex. reason for exam)
 
 
 ## PAMA Use Cases
