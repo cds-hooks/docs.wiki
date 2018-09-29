@@ -184,7 +184,7 @@ Introduce a top level object in the `card` called `override`. This object would 
 
 ![Overrides Flow](http://tatiyants.com/downloads/cds-hooks-override-flow.png)
 
-1. After EMR notification, CDS Service responds with a **card** that contains an `overrject.
+1. After EMR notification, CDS Service responds with a **card** that contains an `override` object.
 2. EMR presents the card to the user with both **actions** and **overrides**. Note that there may be multiple overrides + free text comment.
 3. User **selects** an override reason.
 4. EMR notifies CDS service via **analytics endpoint** that an override reason was given by the user or POSTs back free text comment.
