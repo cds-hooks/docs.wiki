@@ -1,4 +1,6 @@
-This document describes a proposed extension to CDS Hooks (for 1.1 release).
+This document describes a proposed extension to CDS Hooks (for 1.1 release). One of the use cases this is designed to support is [Radiology Appropriateness Rating](https://github.com/cds-hooks/docs/wiki/Decision-Proposal#use-case-radiology-appropriateness).
+
+***
 
 In some situations, the CDS Service wants the provider to interact with its app before giving guidance (ex. to ask clarifying questions, present more options, etc). Furthermore, those interactions can result in provider decisions (ex. provider chooses to add an order). Therefore, CDS Service needs a way to communicate provider decisions back to the EMR and have those decisions be executed.
 
