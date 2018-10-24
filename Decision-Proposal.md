@@ -15,7 +15,7 @@ Diagram below describes the solution:
 ![User Decision Fulfillment Flow](http://tatiyants.com/downloads/cds-hooks-user-decision-fulfillment-flow.png)
 
 1. After EMR notification, CDS Service responds with a **link card**.
-2. EMR launches the CDS App in a container and with [SMART Messaging](https://github.com/smart-on-fhir/smart-on-fhir.github.io/wiki/SMART-messaging) enabled. The app can call `SMART.messaging.send()` using a message type of `fhir.update`, `fhir.create`, and `fhir.delete` to modify the orders in progress (either with individual calls per-action, or with a transaction bundle to ensure that multiple actions are performed as a block). 
+2. EMR launches the CDS App in a container and with [SMART Messaging](https://github.com/smart-on-fhir/smart-on-fhir.github.io/wiki/SMART-messaging) enabled. The app can call `SMART.messaging.send()` using a message type of `fhir.update`, `fhir.create`, or `fhir.delete` to modify the orders in progress (either with individual calls per-action, or with a transaction bundle to ensure that multiple actions are performed as a block). 
 3. Once CDS App completes the interaction with the user, it calls `SMART.messaging.send()` again with a message type of `ui.done` to return control to the EHR.
 4. EMR does whatever is necessary internally to fulfill those actions.
 5. EMR notifies CDS service via **analytics endpoint** that actions were executed. If CDS service does not receive a pingback, it will assume that actions were **not executed**.
