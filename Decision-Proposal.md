@@ -15,12 +15,12 @@ Diagram below describes the solution:
 ![User Decision Fulfillment Flow](http://tatiyants.com/downloads/cds-hooks-user-decision-fulfillment-flow.png)
 
 1. After EMR notification, CDS Service responds with a **link card**.
-2. EMR launches the CDS App in a container and provides it a JavaScript object (`CdsHooks`). This object implements a special method `done([actions])` which allows the CDS Service to ask the EMR to execute a set of actions (ex. “Remove order”).
-3. Once CDS App completes the interaction with the user, it calls `CdsHooks.done([actions])` 
+2. EMR launches the CDS App in a container and with [SMART Messaging](https://github.com/smart-on-fhir/smart-on-fhir.github.io/wiki/thoughts-on-inter-app-communication) enabled. The app can call `SMART.messaging.send()` using a message type of `fhir.update`, `fhir.create`, and `fhir.delete` to modify the orders in progress (either with individual calls per-action, or with a transaction bundle to ensure that multiple actions are performed as a block). 
+3. Once CDS App completes the interaction with the user, it calls `SMART.messaging.send()` again with a message type of `ui.done` to return control to the EHR.
 4. EMR does whatever is necessary internally to fulfill those actions.
 5. EMR notifies CDS service via **analytics endpoint** that actions were executed. If CDS service does not receive a pingback, it will assume that actions were **not executed**.
 
-In order to support an app launch as an action, a new type of action called `launch-app` is defined. If a link marked with this type is launched, the EMR will supply the `CdsHooks` object to the container for that link.
+In order to support an app launch as an action, a new type of action called `launch-app` is defined. If a link marked with this type is launched, the EMR will launch the app in a container with [SMART Messaging](https://github.com/smart-on-fhir/smart-on-fhir.github.io/wiki/thoughts-on-inter-app-communication) enabled.
 
 ```javascript
 “card”: {
@@ -301,7 +301,7 @@ A PAMA compliant solution has to support the following requirements:
 4. EMR or provider launches CDSM app
 5. Provider is asked additional questions
 6. CDSM app presents a recommendation to the provider. Depending on the recommendation, provider may select one or more actions.
-7. CDSM app communicates provider decisions to EMR via `CdsHooks.done([actions])` callback.
+7. CDSM app communicates provider decisions to EMR via `SMART.messaging.send()`, using a message type of `fhir.update`, `fhir.create`, or `fhir.delete`.
 8. EMR notifies CDSM via analytics callback.
 
 ### Use Case 4: Order Appropriate, No Alternatives
