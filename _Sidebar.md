@@ -4,3 +4,4 @@
 - careplan-create
 - lab-report-view
 - chief-complaint-create
+- encounter-view
