@@ -1,4 +1,9 @@
 Ideas for CDS Hooks 1.1 changes:
 
-* [Decisions](Decision-Proposal) to support use cases like Radiology Appropriateness and Prior Auth
+* [SMART Web Messaging for decisions workflow](https://github.com/smart-on-fhir/smart-web-messaging) to support use cases like Radiology Appropriateness 
 * [App auto-launch](https://github.com/cds-hooks/docs/issues/179)
+* Override reasons
+* CDS generated appropriateness score
+* Analytics
+* Questionnaire card
+
