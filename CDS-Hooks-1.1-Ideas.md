@@ -6,4 +6,4 @@ Ideas for CDS Hooks 1.1 changes:
 * CDS generated appropriateness score
 * Analytics
 * Questionnaire card
-* Actions returned directly from services (e.g., as used in the Argonaut CDS Hooks for PAMA guide via `extension.actions[]`)
+* Actions returned directly from services (e.g., as used in the [Argonaut CDS Hooks for PAMA](https://github.com/argonautproject/cds-hooks-for-pama/blob/master/guidance.md) guide via `extension.actions[]`)
