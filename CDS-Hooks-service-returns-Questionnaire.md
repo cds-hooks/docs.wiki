@@ -5,6 +5,8 @@ A CDS Service may need to gather additional information from the user to deliver
 
 A SMART app is both more functional and more complex than a Questionnaire resource. 
 
+
+
 # CDS Service returns Questionnaire as `link`
 Upon being triggered by a `hook`, a CDS service may return one or more cards. Each card may contain one or more links. Each link has a `type` of either `absolute` or `smart`. Here's what the spec says about this:
 
@@ -40,7 +42,7 @@ A new `type` of `questionnaire` indicates to the CDS Client that the url is a re
           "label": "Provide more information for more detailed guidance.",
           "url": "{client's fhir base url}/Questionnaire/detailed-form123",
           "type": "questionnaire"
-        },
+        }
       ]
     },
     {
@@ -55,8 +57,11 @@ A new `type` of `questionnaire` indicates to the CDS Client that the url is a re
 ```
 
 
-# CDS Service accesses results
-How? Security-wise, the simplest would have the service querying the EHR's FHIR server for a QuestionnaireResponse. 
+# CDS Service accesses results and re-returns guidance to user
+How? Perhaps, the CDS Client triggers a "meta" hook indicating that there's new guidance. 
+
 
 # Outstanding questions
 1. Is it reasonable to ask the service to create a Questionnaire on the EHR and then return that url? Alternatively, should the the service host the questionnaire?
+1. Why shouldn't the Questionnaire be returned inline? Maybe as a question card ? 
+1. How does the CDS Service present guidance following the questionnaire being answered?
