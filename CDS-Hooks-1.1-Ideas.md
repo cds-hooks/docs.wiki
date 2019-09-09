@@ -1,9 +1,10 @@
-Ideas for CDS Hooks 1.1 changes:
+Ideas for CDS Hooks 1.1 enhancements:
+
+* Override reasons
+* Analytics
 
 * [SMART Web Messaging for decisions workflow](https://github.com/smart-on-fhir/smart-web-messaging) to support use cases like Radiology Appropriateness 
 * [App auto-launch](https://github.com/cds-hooks/docs/issues/179)
-* Override reasons
-* Analytics
 * Questionnaire card
 * How to return additional metadata about clinical guidance. Examples include:
 
