@@ -6,6 +6,12 @@ A CDS Hooks service is able to return [three types of guidance](https://cds-hook
 
 Once a CDS Hooks service responds to a hook by returning an info or suggestion card, the service has no further interaction with the CDS client. The acceptance or rejection of a suggestion is valuable information to enable a service to improve its behavior towards the goal of the end-user having a positive and meaningful experience with the CDS.
 
+There are four distinct, possible outcomes for the end user interacting with a CDS Hooks suggestion card:
+1) Suggested accepted. The end user viewed and acted on the guidance. 
+1) Suggestion dismissed without reason. The end user viewed the card and dismissed it without providing a reason why. 
+1) Suggestion rejected with reason. The end user rejected the guidance and helpfully explained why by selecting an override reason (TODO).
+1) Card ignored. The end user did not interact with the card. 
+
 ## Suggestion accepted
 
 The CDS client can inform the service when a suggestion was accepted through a simple HTTP Post. 
@@ -65,7 +71,9 @@ POST {baseUrl}/cds-services/{serviceId}/analytics/{uuid}
 
 If a suggestion has no `uuid`, the EHR does not send a notification.
 
+### Card ignored
 
+The last form of rejected guidance is that the end-user did not interact with the CDS Service's card at all. Perhaps the priority indicator of the card deprioritized the card, or the user simply ignored the guidance. In this case, the CDS Client does not inform the CDS Service of the rejected guidance. 
 
 # Outstanding
 1. Should this HTTP Post identify the user who took the action, or is the assumption that it was the same user who triggered the hook acceptable?
