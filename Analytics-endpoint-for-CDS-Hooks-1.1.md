@@ -42,7 +42,7 @@ A CDS service may recommend a list of reasons, to be presented to the end user, 
 	"suggestions": [{
 		"label": "Update med.",
 		"overrides": {
-			"override1": "Patient refused",
+			"reason-id-provided-by-service": "Patient refused",
 			"cntrndctd": "Contraindicated"
 		},
 		"actions": [{}]
@@ -58,7 +58,7 @@ The CDS client can inform the service when a suggestion was rejected by POSTing 
 POST {baseUrl}/cds-services/{serviceId}/analytics/{uuid}
 
 {
-	"overridden": "cntrndctd"
+	"overridden": "reason-id-provided-by-service"
 }
 
 ```
