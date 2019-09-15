@@ -20,7 +20,7 @@ The CDS client can inform the service when one or more suggestions were accepted
 
 Upon the user accepting a suggestion (perhaps when she clicks a displayed label (e.g., button) from a "suggestion" card), the CDS client informs the service by posting the card and suggestion `uuid`s to the CDS Service's feedback endpoint with an outcome of `accepted`.
 
-To enable a positive clinical experience, the analytics endpoint may be called for multiple hook instances or multiple cards at the same time or even multiple times for a card or suggestion multiple times. The most recent analytics endpoint should overwrite previous information about the card.
+To enable a positive clinical experience, the analytics endpoint may be called for multiple hook instances or multiple cards at the same time or even multiple times for a card or suggestion. The most recent analytics endpoint should overwrite previous information about the card.
 
 ```
 POST {baseUrl}/cds-services/{serviceId}/feedback
@@ -83,6 +83,8 @@ A CDS service may recommend a list of reasons, to be presented to the end user, 
 }
 ```
 
+The CDS client may extend this list.
+
 TODO
 
 The CDS client can inform the service when a suggestion was rejected by POSTing an outcome of overridden to the service's feedback endpoint - 
@@ -143,3 +145,4 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
 1. Should this HTTP Post identify the user who took the action, or is the assumption that it was the same user who triggered the hook acceptable?
 1. Should the CDS client attempt to share urls to any FHIR resources created as part of the suggestion being accepted? That would significantly increase the effort to implement, would enable much deeper analysis capabilities by the service, but would be less valuable than widespread implementation of the simple *suggestion accepted notification*. 
 1. The feedback message must also report the override reason provided by the service and selected by the user. Override reasons are not yet drafted in the spec. Coming soon. 
+1. How should overrideReasons interact with a potential ability for the user to specify their own reason?
