@@ -12,7 +12,7 @@ There are four distinct, possible outcomes for an end user interacting with a CD
 1) [Card dismissed without reason](https://github.com/cds-hooks/docs/wiki/Analytics-endpoint-for-CDS-Hooks-1.1#dismissed-guidance). The end user viewed the card and dismissed it without providing a reason why. 
 1) [Card overridden with reason](https://github.com/cds-hooks/docs/wiki/Analytics-endpoint-for-CDS-Hooks-1.1#explicit-reject-with-override-reasons). The end user rejected the guidance and helpfully explained why by selecting an override reason (TODO).
 
-Note that while a single suggestion can be accepted, an entire card is ignored, dismissed or overridden. Although, CDS Hooks currently defines the `card.selectionBehavior` to always be `at-most-one`, this may change in the future. 
+Note that while a single suggestion can be accepted, an entire card is ignored, dismissed or overridden. Although, CDS Hooks currently defines the `card.selectionBehavior` to always be `at-most-one`, this may change in the future. To uniquely identify a card, this proposal adds an optional (unless the service wants feeback) `card.uuid`, which mirrors the existing `hookInstance` and `suggestion.uuid`.
 
 ## Suggestion accepted
 
