@@ -7,7 +7,7 @@ A CDS Hooks service is able to return [three types of guidance](https://cds-hook
 Once a CDS Hooks service responds to a hook by returning an info or suggestion card, the service has no further interaction with the CDS client. The acceptance or rejection of a suggestion is valuable information to enable a service to improve its behavior towards the goal of the end-user having a positive and meaningful experience with the CDS. A feedback endpoint enables suggestion tracking & analytics. 
 
 There are four distinct, possible outcomes for an end user interacting with a CDS Hooks suggestion card:
-1) [Suggested accepted](https://github.com/cds-hooks/docs/wiki/Analytics-endpoint-for-CDS-Hooks-1.1#suggestion-accepted). The end user viewed and acted on the guidance. 
+1) [Suggestion accepted](https://github.com/cds-hooks/docs/wiki/Feedback-endpoint-for-CDS-Hooks-1.1#suggestion-accepted). The end user viewed and acted on the guidance. 
 1) [Card ignored](https://github.com/cds-hooks/docs/wiki/Analytics-endpoint-for-CDS-Hooks-1.1#card-ignored). The end user did not interact with the card. 
 1) [Card dismissed without reason](https://github.com/cds-hooks/docs/wiki/Analytics-endpoint-for-CDS-Hooks-1.1#dismissed-guidance). The end user viewed the card and dismissed it without providing a reason why. 
 1) [Card overridden with reason](https://github.com/cds-hooks/docs/wiki/Analytics-endpoint-for-CDS-Hooks-1.1#explicit-reject-with-override-reasons). The end user rejected the guidance and helpfully explained why by selecting an override reason (TODO).
