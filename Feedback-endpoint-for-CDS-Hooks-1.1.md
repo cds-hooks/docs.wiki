@@ -42,7 +42,7 @@ The above HTTP post to a service endpoint for the suggestion informs the service
 
 ## Card ignored
 
-If the end-user doesn't interact with the CDS Service's card at all, the card is *ignored*. Why would this happen? Perhaps the priority indicator of the card deprioritized it, or the user simply ignored the guidance. In this case, the CDS Client does not inform the CDS Service of the rejected guidance. Even with a card and suggestion uuid nd an available feedback service, the service is not informed. 
+If the end-user doesn't interact with the CDS Service's card at all, the card is *ignored*. Why would this happen? Perhaps the priority indicator of the card deprioritized it, or the user simply ignored the guidance. In this case, the CDS Client does not inform the CDS Service of the rejected guidance. Even with a `card.uuid`, a `suggestion.uuid' and an available feedback service, the service is not informed. 
 
 ## Dismissed guidance
 
@@ -87,7 +87,7 @@ The CDS client may extend this list.
 
 TODO
 
-The CDS client can inform the service when a suggestion was rejected by POSTing an outcome of overridden to the service's feedback endpoint - 
+The CDS client can inform the service when a suggestion was rejected by POSTing an outcome of `overridden` to the service's feedback endpoint - 
 
 ```
 POST {baseUrl}/cds-services/{serviceId}/feedback
