@@ -10,7 +10,7 @@ There are four distinct, possible outcomes for an end user interacting with a CD
 1) [Suggestion accepted](https://github.com/cds-hooks/docs/wiki/Feedback-endpoint-for-CDS-Hooks-1.1#suggestion-accepted). The end user viewed and acted on the guidance. 
 1) [Card ignored](https://github.com/cds-hooks/docs/wiki/Analytics-endpoint-for-CDS-Hooks-1.1#card-ignored). The end user did not interact with the card. 
 1) [Card dismissed without reason](https://github.com/cds-hooks/docs/wiki/Analytics-endpoint-for-CDS-Hooks-1.1#dismissed-guidance). The end user viewed the card and dismissed it without providing a reason why. 
-1) [Card overridden with reason](https://github.com/cds-hooks/docs/wiki/Analytics-endpoint-for-CDS-Hooks-1.1#explicit-reject-with-override-reasons). The end user rejected the guidance and helpfully explained why by selecting an override reason (TODO).
+1) [Card overridden with reason](https://github.com/cds-hooks/docs/wiki/Analytics-endpoint-for-CDS-Hooks-1.1#explicit-reject-with-acknowledgement-reasons). The end user rejected the guidance and helpfully explained why by selecting an acknowledgement (TODO).
 
 Note that while a single suggestion can be accepted, an entire card is ignored, dismissed or overridden. Although, CDS Hooks currently defines the `card.selectionBehavior` to always be `at-most-one`, this may change in the future. To uniquely identify a card, this proposal adds an optional (unless the service wants feeback) `card.uuid`, which mirrors the existing `hookInstance` and `suggestion.uuid`.
 
@@ -62,9 +62,9 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
 
 ```
 
-## Explicit reject with override reasons
+## Explicit reject with acknowledgement reasons
 
-A CDS service may recommend a list of reasons, to be presented to the end user, to explain why she rejected the service's guidance (see [Override Reasons for 1.1]()). Each card may be accompanied by a service-provided array of override labels and identifiers, like so:
+A CDS service may recommend a list of reasons, to be presented to the end user, to explain why she rejected the service's guidance (see [Acknowledgement Reasons for 1.1]()). Each card may be accompanied by a service-provided array of override labels and identifiers, like so:
 
 ```
 {
@@ -144,5 +144,5 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
 # Outstanding
 1. Should this HTTP Post identify the user who took the action, or is the assumption that it was the same user who triggered the hook acceptable?
 1. Should the CDS client attempt to share urls to any FHIR resources created as part of the suggestion being accepted? That would significantly increase the effort to implement, would enable much deeper analysis capabilities by the service, but would be less valuable than widespread implementation of the simple *suggestion accepted notification*. 
-1. The feedback message must also report the override reason provided by the service and selected by the user. Override reasons are not yet drafted in the spec. Coming soon. 
+1. The feedback message must also report the acknowledgement reason provided by the service and selected by the user. Acknowledgement reasons are not yet drafted in the spec. Coming soon. 
 1. How should overrideReasons interact with a potential ability for the user to specify their own reason?
