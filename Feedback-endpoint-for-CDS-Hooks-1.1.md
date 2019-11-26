@@ -74,9 +74,15 @@ A CDS service may recommend a list of reasons, to be presented to the end user, 
          "indicator":"warning",
          "selectionBehavior":"at-most-one",
          "suggestions":[ ],
-         "overrides":{
-            "reason-id-provided-by-service":"Patient refused",
-            "cntrndctd":"Contraindicated"
+         "overrides":[
+            {
+               "key": "reason-id-provided-by-service",
+               "label" :"Patient refused"
+            },
+            {
+               "key": "cntrndctd",
+               "label" :"Contraindicated"
+            }
          }
       }
    ]
