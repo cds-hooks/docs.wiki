@@ -10,9 +10,9 @@ There are four distinct, possible outcomes for an end user interacting with a CD
 1) [Suggestion accepted](https://github.com/cds-hooks/docs/wiki/Feedback-endpoint-for-CDS-Hooks-1.1#suggestion-accepted). The end user viewed and acted on the guidance. 
 1) [Card ignored](https://github.com/cds-hooks/docs/wiki/Analytics-endpoint-for-CDS-Hooks-1.1#card-ignored). The end user did not interact with the card. 
 1) [Card dismissed without reason](https://github.com/cds-hooks/docs/wiki/Analytics-endpoint-for-CDS-Hooks-1.1#dismissed-guidance). The end user viewed the card and dismissed it without providing a reason why. 
-1) [Card overridden with reason](https://github.com/cds-hooks/docs/wiki/Analytics-endpoint-for-CDS-Hooks-1.1#explicit-reject-with-acknowledgement-reasons). The end user rejected the guidance and helpfully explained why by selecting an acknowledgement (TODO).
+1) [Card overridden with reason](https://github.com/cds-hooks/docs/wiki/Analytics-endpoint-for-CDS-Hooks-1.1#explicit-reject-with-acknowledgement-reasons). The end user rejected the guidance and helpfully explained why by selecting an acknowledgement.
 
-Note that while a single suggestion can be accepted, an entire card is ignored, dismissed or overridden. Although, CDS Hooks currently defines the `card.selectionBehavior` to always be `at-most-one`, this may change in the future. To uniquely identify a card, this proposal adds an optional (unless the service wants feeback) `card.uuid`, which mirrors the existing `hookInstance` and `suggestion.uuid`.
+Note that while a single suggestion can be accepted, an entire card is ignored, dismissed or overridden. To uniquely identify a card, this proposal adds an optional (unless the service wants feedback) `card.uuid`, which mirrors the existing `hookInstance` and `suggestion.uuid`.
 
 ## Suggestion accepted
 
@@ -20,7 +20,7 @@ The CDS client can inform the service when one or more suggestions were accepted
 
 Upon the user accepting a suggestion (perhaps when she clicks a displayed label (e.g., button) from a "suggestion" card), the CDS client informs the service by posting the card and suggestion `uuid`s to the CDS Service's feedback endpoint with an outcome of `accepted`.
 
-To enable a positive clinical experience, the analytics endpoint may be called for multiple hook instances or multiple cards at the same time or even multiple times for a card or suggestion. The most recent analytics endpoint should overwrite previous information about the card.
+To enable a positive clinical experience, the analytics endpoint may be called for multiple hook instances or multiple cards at the same time or even multiple times for a card or suggestion. Depending upon the UI and workflow of the CDS client, a CDS Service may receive feedback for the same card instance multiple times. 
 
 ```
 POST {baseUrl}/cds-services/{serviceId}/feedback
@@ -30,7 +30,8 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
       {
          "card":"`card.uuid` from CDS Hooks response",
          "outcome":"accepted",
-         "acceptedSuggestions":["`card.suggestion.uuid` from CDS Hooks response"]
+         "acceptedSuggestions":["`card.suggestion.uuid` from CDS Hooks response"],
+         "outcomeTimestamp": "iso timestamp in UTC when action was taken on card"
       }
    ]
 }
@@ -55,7 +56,8 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
    "feedback":[
       {
          "card":"f6b95768-b1c8-40dc-8385-bf3504b82ffb", // uuid from `card.uuid`
-         "outcome":"dismissedWithoutReason"
+         "outcome":"dismissedWithoutReason",
+         "outcomeTimestamp": "iso timestamp in UTC when action was taken on card"
       }
    ]
 }
@@ -95,7 +97,7 @@ The CDS client may extend this list.
 
 TODO
 
-The CDS client can inform the service when a suggestion was rejected by POSTing an outcome of `overridden` to the service's feedback endpoint - 
+The CDS client can inform the service when a suggestion was rejected by POSTing an outcome of `overriddenWithReason` to the service's feedback endpoint - 
 
 ```
 POST {baseUrl}/cds-services/{serviceId}/feedback
@@ -104,8 +106,9 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
    "feedback":[
       {
          "card":"9368d37b-283f-44a0-93ea-547cebab93ed",
-         "outcome":"overridden",
-         "overrideReason":"reason-id-provided-by-service"
+         "outcome":"overriddenWithReason",
+         "overrideReason":"reason-id-provided-by-service",
+         "outcomeTimestamp": "iso timestamp in UTC when action was taken on card"
       }
    ]
 }
@@ -122,8 +125,9 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
    "feedback":[
       {
          "card":"card uuid",
-         "outcome":"rejectedWithoutReason | accepted | overridden",
+         "outcome":"dismissedWithoutReason| accepted | overriddenWithReason",
          "overrideReason":"reason provided by service in CDS Hooks response",
+         "outcomeTimestamp": "iso timestamp in UTC when action was taken on card",
          "acceptedSuggestions":[
             "suggestion uuid 1"
          ]         /**MAY contain multiple uuids,
@@ -131,19 +135,22 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
       },
       {
          "card":"f6b95768-b1c8-40dc-8385-bf3504b82ffb",
-         "outcome":"rejectedWithoutReason"
+         "outcome":"dismissedWithoutReason",
+         "outcomeTimestamp": "iso timestamp in UTC when action was taken on card"
       },
       {
          "card":"9368d37b-283f-44a0-93ea-547cebab93ed",
-         "outcome":"overridden",
-         "overrideReason":"reason-id-provided-by-service"
+         "outcome":"overriddenWithoutReason",
+         "overrideReason":"reason-id-provided-by-service",
+         "outcomeTimestamp": "iso timestamp in UTC when action was taken on card"
       },
       {
          "card":"b2cdcf50-62c8-4be3-b574-6cc97c0a5617",
          "outcome":"accepted",
          "acceptedSuggestions":[
             "c6a9fc61-5621-413f-8879-8679a830bddb"
-         ]
+         ],
+         "outcomeTimestamp": "iso timestamp in UTC when action was taken on card"
       }
    ]
 }
@@ -151,6 +158,9 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
 
 # Outstanding
 1. Should this HTTP Post identify the user who took the action, or is the assumption that it was the same user who triggered the hook acceptable?
+
+A: We should assume that the user who triggered the card (and therefore received the guidance) is the user who took action on the card. This is by far the 80%+ use-case. If/when we tackle asynchronous cards, we can always add a userId to the feedback message. 
 1. Should the CDS client attempt to share urls to any FHIR resources created as part of the suggestion being accepted? That would significantly increase the effort to implement, would enable much deeper analysis capabilities by the service, but would be less valuable than widespread implementation of the simple *suggestion accepted notification*. 
-1. The feedback message must also report the acknowledgement reason provided by the service and selected by the user. Acknowledgement reasons are not yet drafted in the spec. Coming soon. 
+
+A: Potentially really neat functionality, but adds significant scope. Not for now. 
 1. How should overrideReasons interact with a potential ability for the user to specify their own reason?
