@@ -10,11 +10,11 @@ There are four distinct, possible outcomes for an end user's single interaction 
 1) [Suggestion accepted](https://github.com/cds-hooks/docs/wiki/Feedback-endpoint-for-CDS-Hooks-1.1#suggestion-accepted). The end user viewed and acted on the guidance. 
 1) [Card ignored](https://github.com/cds-hooks/docs/wiki/Analytics-endpoint-for-CDS-Hooks-1.1#card-ignored). The end user did not interact with the card. 
 1) [Card dismissed without reason](https://github.com/cds-hooks/docs/wiki/Analytics-endpoint-for-CDS-Hooks-1.1#dismissed-guidance). The end user viewed the card and dismissed it without providing a reason why. 
-1) [Card overridden with reason](https://github.com/cds-hooks/docs/wiki/Feedback-endpoint-for-CDS-Hooks-1.1#explicit-reject-with-override-reasons). The end user rejected the guidance and helpfully explained why by selecting an override.
+1) [Card dismissed with reason](https://github.com/cds-hooks/docs/wiki/Feedback-endpoint-for-CDS-Hooks-1.1#explicit-reject-with-dismissed-reasons). The end user rejected the guidance and helpfully explained why by selecting a `dismissReason`.
 
 Note that while a single suggestion can be accepted, an entire card is ignored, dismissed or overridden. To uniquely identify a card, this proposal adds an optional (unless the service wants feedback) `card.uuid`, which mirrors the existing `hookInstance` and `suggestion.uuid`.
 
-Typically, an end user may only accept, dismiss or override a card once; however, a card once ignored could later be acted upon. CDS Hooks does not specify the UI behavior of CDS clients, including the persistence of cards. CDS clients should faithfully report each of these distinct end-user interactions as feedback. 
+Typically, an end user may only accept, or dismiss a card once; however, a card once ignored could later be acted upon. CDS Hooks does not specify the UI behavior of CDS clients, including the persistence of cards. CDS clients should faithfully report each of these distinct end-user interactions as feedback. 
 
 ## Suggestion accepted
 
@@ -49,7 +49,7 @@ If the end-user doesn't interact with the CDS Service's card at all, the card is
 
 ## Dismissed guidance
 
-A CDS client may enable the end user to dismiss guidance without providing an explicit reason for doing so. The CDS client can inform the service when a suggestion was dismissed by specifying an outcome of `dismissedWithoutReason`.
+A CDS client may enable the end user to dismiss guidance without providing an explicit reason for doing so. The CDS client can inform the service when a suggestion was dismissed by specifying an outcome of `overridden` without providing an `dismissReason`.
 
 ```
 POST {baseUrl}/cds-services/{serviceId}/feedback
@@ -58,7 +58,7 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
    "feedback":[
       {
          "card":"f6b95768-b1c8-40dc-8385-bf3504b82ffb", // uuid from `card.uuid`
-         "outcome":"dismissedWithoutReason",
+         "outcome":"overridden",
          "outcomeTimestamp": "iso timestamp in UTC when action was taken on card"
       }
    ]
@@ -66,9 +66,9 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
 
 ```
 
-## Explicit reject with override reasons
+## Explicit reject with dismess reasons
 
-A CDS service may recommend a list of reasons, to be presented to the end user, to explain why she rejected the service's guidance. Each card may be accompanied by a service-provided array of override labels and identifiers, like so:
+A CDS service may recommend a list of reasons, to be presented to the end user, to explain why she rejected the service's guidance. Each card may be accompanied by a service-provided array of dismiss labels and identifiers, like so:
 
 ```
 {
@@ -80,7 +80,7 @@ A CDS service may recommend a list of reasons, to be presented to the end user, 
          "suggestions":[
 
          ],
-         "overrides":[
+         "dismisses":[
             {
                "key":"reason-id-provided-by-service",
                "label":"Patient refused"
@@ -99,7 +99,7 @@ The CDS client may extend this list.
 
 TODO
 
-The CDS client can inform the service when a suggestion was rejected by POSTing an outcome of `overriddenWithReason` to the service's feedback endpoint - 
+The CDS client can inform the service when a suggestion was rejected by POSTing an outcome of `overridden` along with an `dismissReason` to the service's feedback endpoint - 
 
 ```
 POST {baseUrl}/cds-services/{serviceId}/feedback
@@ -109,7 +109,7 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
       {
          "card":"9368d37b-283f-44a0-93ea-547cebab93ed",
          "outcome":"overriddenWithReason",
-         "overrideReason":"reason-id-provided-by-service",
+         "dismissReason":"reason-id-provided-by-service",
          "outcomeTimestamp": "iso timestamp in UTC when action was taken on card"
       }
    ]
@@ -127,8 +127,8 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
    "feedback":[
       {
          "card":"card uuid",
-         "outcome":"dismissedWithoutReason| accepted | overriddenWithReason",
-         "overrideReason":"reason provided by service in CDS Hooks response",
+         "outcome":"accepted | overridden",
+         "dismissReason":"reason provided by service in CDS Hooks response",
          "outcomeTimestamp": "iso timestamp in UTC when action was taken on card",
          "acceptedSuggestions":[
             "suggestion uuid 1"
@@ -137,13 +137,13 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
       },
       {
          "card":"f6b95768-b1c8-40dc-8385-bf3504b82ffb",
-         "outcome":"dismissedWithoutReason",
+         "outcome":"dismissed",
          "outcomeTimestamp": "iso timestamp in UTC when action was taken on card"
       },
       {
          "card":"9368d37b-283f-44a0-93ea-547cebab93ed",
-         "outcome":"overriddenWithoutReason",
-         "overrideReason":"reason-id-provided-by-service",
+         "outcome":"dismissed",
+         "dismissReason":"reason-id-provided-by-service",
          "outcomeTimestamp": "iso timestamp in UTC when action was taken on card"
       },
       {
@@ -165,4 +165,4 @@ A: We should assume that the user who triggered the card (and therefore received
 1. Should the CDS client attempt to share urls to any FHIR resources created as part of the suggestion being accepted? That would significantly increase the effort to implement, would enable much deeper analysis capabilities by the service, but would be less valuable than widespread implementation of the simple *suggestion accepted notification*. 
 
 A: Potentially really neat functionality, but adds significant scope. Not for now. 
-1. How should overrideReasons interact with a potential ability for the user to specify their own reason?
+1. How should dismissReason's interact with a potential ability for the user to specify their own reason?
