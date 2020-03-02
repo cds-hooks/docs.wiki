@@ -49,7 +49,7 @@ If the end-user doesn't interact with the CDS Service's card at all, the card is
 
 ## Dismissed guidance
 
-A CDS client may enable the end user to dismiss guidance without providing an explicit reason for doing so. The CDS client can inform the service when a suggestion was dismissed by specifying an outcome of `overridden` without providing an `dismissReason`.
+A CDS client may enable the end user to dismiss guidance without providing an explicit reason for doing so. The CDS client can inform the service when a suggestion was dismissed by specifying an outcome of `dismissed` without providing an `dismissReason`.
 
 ```
 POST {baseUrl}/cds-services/{serviceId}/feedback
@@ -58,7 +58,7 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
    "feedback":[
       {
          "card":"f6b95768-b1c8-40dc-8385-bf3504b82ffb", // uuid from `card.uuid`
-         "outcome":"overridden",
+         "outcome":"dismissed",
          "outcomeTimestamp": "iso timestamp in UTC when action was taken on card"
       }
    ]
@@ -99,7 +99,7 @@ The CDS client may extend this list.
 
 TODO
 
-The CDS client can inform the service when a suggestion was rejected by POSTing an outcome of `overridden` along with an `dismissReason` to the service's feedback endpoint - 
+The CDS client can inform the service when a suggestion was rejected by POSTing an outcome of `dismissed` along with an `dismissReason` to the service's feedback endpoint - 
 
 ```
 POST {baseUrl}/cds-services/{serviceId}/feedback
@@ -108,7 +108,7 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
    "feedback":[
       {
          "card":"9368d37b-283f-44a0-93ea-547cebab93ed",
-         "outcome":"overriddenWithReason",
+         "outcome":"dismissed",
          "dismissReason":"reason-id-provided-by-service",
          "outcomeTimestamp": "iso timestamp in UTC when action was taken on card"
       }
@@ -127,7 +127,7 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
    "feedback":[
       {
          "card":"card uuid",
-         "outcome":"accepted | overridden",
+         "outcome":"accepted | dismissed",
          "dismissReason":"reason provided by service in CDS Hooks response",
          "outcomeTimestamp": "iso timestamp in UTC when action was taken on card",
          "acceptedSuggestions":[
