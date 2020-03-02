@@ -32,7 +32,7 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
       {
          "card":"`card.uuid` from CDS Hooks response",
          "outcome":"accepted",
-         "acceptedSuggestions":[{"`card.suggestion.uuid` from CDS Hooks response"}],
+         "acceptedSuggestions": [ { "id" : "`card.suggestion.uuid` from CDS Hooks response" } ],
          "outcomeTimestamp": "iso timestamp in UTC when action was taken on card"
       }
    ]
