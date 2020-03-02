@@ -66,7 +66,7 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
 
 ```
 
-## Explicit reject with dismess reasons
+## Explicit reject with dismiss reasons
 
 A CDS service may recommend a list of reasons, to be presented to the end user, to explain why she rejected the service's guidance. Each card may be accompanied by a service-provided array of dismiss labels and identifiers, like so:
 
