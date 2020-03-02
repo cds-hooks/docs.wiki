@@ -32,7 +32,7 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
       {
          "card":"`card.uuid` from CDS Hooks response",
          "outcome":"accepted",
-         "acceptedSuggestions":["`card.suggestion.uuid` from CDS Hooks response"],
+         "acceptedSuggestions":[{"`card.suggestion.uuid` from CDS Hooks response"}],
          "outcomeTimestamp": "iso timestamp in UTC when action was taken on card"
       }
    ]
@@ -118,42 +118,43 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
 ```
 POST {baseUrl}/cds-services/{serviceId}/feedback
 
-
 {
-   "feedback":[
-      {
-         "card":"card uuid",
-         "outcome":"accepted | dismissed",
-         "dismissReason": 
-            { 
-               "key" : "reason identifier provided by service in CDS Hooks response",
-               "userComment" : "optional free text field enabled by CDS Client"
-            },
-         "outcomeTimestamp": "iso timestamp in UTC when action was taken on card",
-         "acceptedSuggestions":[
-            "suggestion uuid 1"
-         ]         /**MAY contain multiple uuids, based on value of `card.selectionBehavior`**/
+  "feedback": [
+    {
+      "card": "card uuid",
+      "outcome": "accepted | dismissed",
+      "dismissReason": {
+        "key": "reason identifier provided by service in CDS Hooks response",
+        "userComment": "optional free text field enabled by CDS Client"
       },
-      {
-         "card":"f6b95768-b1c8-40dc-8385-bf3504b82ffb",
-         "outcome":"dismissed",
-         "outcomeTimestamp": "iso timestamp in UTC when action was taken on card"
+      "outcomeTimestamp": "iso timestamp in UTC when action was taken on card",
+      "acceptedSuggestions": [  /**MAY contain multiple uuids, based on value of `card.selectionBehavior`**/
+        { "id": "suggestion uuid 1" }
+      ]
+    },
+    {
+      "card": "f6b95768-b1c8-40dc-8385-bf3504b82ffb",
+      "outcome": "dismissed",
+      "outcomeTimestamp": "iso timestamp in UTC when action was taken on card"
+    },
+    {
+      "card": "9368d37b-283f-44a0-93ea-547cebab93ed",
+      "outcome": "dismissed",
+      "dismissReason": {
+        "key": "reason-id-provided-by-service",
+        "userComment": "<clinician-entered comment>"
       },
-      {
-         "card":"9368d37b-283f-44a0-93ea-547cebab93ed",
-         "outcome":"dismissed",
-         "dismissReason": { "key" : "reason-id-provided-by-service", "userComment" : "<clinician-entered comment>" }
-         "outcomeTimestamp": "iso timestamp in UTC when action was taken on card"
-      },
-      {
-         "card":"b2cdcf50-62c8-4be3-b574-6cc97c0a5617",
-         "outcome":"accepted",
-         "acceptedSuggestions":[
-            "c6a9fc61-5621-413f-8879-8679a830bddb"
-         ],
-         "outcomeTimestamp": "iso timestamp in UTC when action was taken on card"
-      }
-   ]
+      "outcomeTimestamp": "iso timestamp in UTC when action was taken on card"
+    },
+    {
+      "card": "b2cdcf50-62c8-4be3-b574-6cc97c0a5617",
+      "outcome": "accepted",
+      "acceptedSuggestions": [
+        { "id": "c6a9fc61-5621-413f-8879-8679a830bddb" }
+      ],
+      "outcomeTimestamp": "iso timestamp in UTC when action was taken on card"
+    }
+  ]
 }
 ```
 
