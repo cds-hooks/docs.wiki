@@ -95,10 +95,6 @@ A CDS service may recommend a list of reasons, to be presented to the end user, 
 }
 ```
 
-The CDS client may extend this list.
-
-TODO
-
 The CDS client can inform the service when a suggestion was rejected by POSTing an outcome of `dismissed` along with an `dismissReason` to the service's feedback endpoint - 
 
 ```
@@ -166,3 +162,5 @@ A: We should assume that the user who triggered the card (and therefore received
 
 A: Potentially really neat functionality, but adds significant scope. Not for now. 
 1. How should dismissReason's interact with a potential ability for the user to specify their own reason?
+
+1. Can a CDS Client extend the `dismisses` list?
