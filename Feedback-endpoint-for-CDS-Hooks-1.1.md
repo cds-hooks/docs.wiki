@@ -95,7 +95,7 @@ A CDS service may recommend a list of reasons, to be presented to the end user, 
 }
 ```
 
-The CDS client can inform the service when a suggestion was rejected by POSTing an outcome of `dismissed` along with an `dismissReason` to the service's feedback endpoint - 
+The CDS client can inform the service when a suggestion was rejected by POSTing an outcome of `dismissed` along with a `dismissReason` to the service's feedback endpoint. The CDS Client may enable the clinician to supplement the `dismissReason` with a free text comment, supplied to the CDS Service in `dismissReason.userComment`. 
 
 ```
 POST {baseUrl}/cds-services/{serviceId}/feedback
@@ -105,7 +105,7 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
       {
          "card":"9368d37b-283f-44a0-93ea-547cebab93ed",
          "outcome":"dismissed",
-         "dismissReason":"reason-id-provided-by-service",
+         "dismissReason": { "key" : "reason-id-provided-by-service", "userComment" : "clinician entered comment>" }
          "outcomeTimestamp": "iso timestamp in UTC when action was taken on card"
       }
    ]
@@ -124,12 +124,15 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
       {
          "card":"card uuid",
          "outcome":"accepted | dismissed",
-         "dismissReason":"reason provided by service in CDS Hooks response",
+         "dismissReason": 
+            { 
+               "key" : "reason identifier provided by service in CDS Hooks response",
+               "userComment" : "optional free text field enabled by CDS Client"
+            },
          "outcomeTimestamp": "iso timestamp in UTC when action was taken on card",
          "acceptedSuggestions":[
             "suggestion uuid 1"
-         ]         /**MAY contain multiple uuids,
-         based on value of `card.selectionBehavior`**/
+         ]         /**MAY contain multiple uuids, based on value of `card.selectionBehavior`**/
       },
       {
          "card":"f6b95768-b1c8-40dc-8385-bf3504b82ffb",
@@ -139,7 +142,7 @@ POST {baseUrl}/cds-services/{serviceId}/feedback
       {
          "card":"9368d37b-283f-44a0-93ea-547cebab93ed",
          "outcome":"dismissed",
-         "dismissReason":"reason-id-provided-by-service",
+         "dismissReason": { "key" : "reason-id-provided-by-service", "userComment" : "<clinician-entered comment>" }
          "outcomeTimestamp": "iso timestamp in UTC when action was taken on card"
       },
       {
@@ -162,5 +165,6 @@ A: We should assume that the user who triggered the card (and therefore received
 
 A: Potentially really neat functionality, but adds significant scope. Not for now. 
 1. How should dismissReason's interact with a potential ability for the user to specify their own reason?
+A: Turned `dismissReason` into object, added `dismissReason.userComment`. 
 
 1. Can a CDS Client extend the `dismisses` list?
