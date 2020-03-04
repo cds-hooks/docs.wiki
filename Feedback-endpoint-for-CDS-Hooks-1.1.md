@@ -12,7 +12,7 @@ There are four distinct, possible outcomes for an end user's single interaction 
 1) [Card dismissed without reason](https://github.com/cds-hooks/docs/wiki/Analytics-endpoint-for-CDS-Hooks-1.1#dismissed-guidance). The end user viewed the card and dismissed it without providing a reason why. 
 1) [Card dismissed with reason](https://github.com/cds-hooks/docs/wiki/Feedback-endpoint-for-CDS-Hooks-1.1#explicit-reject-with-dismissed-reasons). The end user rejected the guidance and helpfully explained why by selecting a `dismissReason`.
 
-Note that while a single suggestion can be accepted, an entire card is ignored, dismissed or overridden. To uniquely identify a card, this proposal adds an optional (unless the service wants feedback) `card.uuid`, which mirrors the existing `hookInstance` and `suggestion.uuid`.
+Note that while a single suggestion can be accepted, an entire card is ignored or dismissed. To uniquely identify a card, this proposal adds an optional (unless the service wants feedback) `card.uuid`, which mirrors the existing `hookInstance` and `suggestion.uuid`.
 
 Typically, an end user may only accept, or dismiss a card once; however, a card once ignored could later be acted upon. CDS Hooks does not specify the UI behavior of CDS clients, including the persistence of cards. CDS clients should faithfully report each of these distinct end-user interactions as feedback. 
 
