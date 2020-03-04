@@ -1,4 +1,4 @@
-# Ack reasons
+# Dismiss reasons
 
 ## Why?
 A provider's clinical judgement trumps even the most carefully crafted clinical guidance. Sometimes, it makes sense for a clinician to not take the action(s) suggested by a CDS Hooks card. A clinician may _dismiss_ a CDS Hooks card by providing a reason upon overriding the card. 
