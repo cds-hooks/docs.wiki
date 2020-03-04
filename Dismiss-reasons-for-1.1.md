@@ -8,7 +8,7 @@ A CDS service may recommend a list of reasons, to be presented to the end user, 
 
 If the CDS client supports `dismisses`, the `label` attribute is shown directly to the user. The `key` attribute uniquely identifies the acknowledgement reason within the card. To enable analysis of a card's usage, the same `key` accompanies the same `label` across CDS Hooks requests for the same CDS client. A CDS client MAY augment the dismiss reasons presented to the user with its own reasons. 
 
-A **Card** now has an additional attribute of `ackReasons`.
+A **Card** now has an additional attribute of `dismisses`.
 
 Field | Optionality | Type | Description
 ----- | ----- | ----- | --------
