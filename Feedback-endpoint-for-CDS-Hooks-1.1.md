@@ -1,3 +1,7 @@
+# Notice - [PR 519](https://github.com/cds-hooks/docs/pull/519) introduces this content into the spec
+and supercedes this content. 
+***
+
 # Feedback endpoint
 
 ## Why?
