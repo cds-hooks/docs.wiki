@@ -12,10 +12,10 @@ This page provide a status guide to those looking to implement CDS Hooks functio
 | Meditech    |           |    |    |    |    |    |    | |
 | etc...      |           |    |    |    |    |    |    | |
 
-PTVW - patient-view
-OSEL - order-select
-OSGN - order-sign
-APBK - appointment-book
-ENCS - encounter-start
-ENCD - encounter-discharge
+* PTVW - patient-view
+* OSEL - order-select
+* OSGN - order-sign
+* APBK - appointment-book
+* ENCS - encounter-start
+* ENCD - encounter-discharge
 
