@@ -5,7 +5,7 @@ This page provide a status guide to those looking to implement CDS Hooks functio
 | System      | Required Hooks|Required prefetch template|In Prod?|Includes SMART app?|Suggestion resource types| Comment |
 | ------      |----|----|----|----|----|----|
 | Example     |order-sign or order-select | Practitioner{{userId}} |Yes|Yes|ServiceRequest||
-| Example     | |  | | | ||
+| etc... | |  | | | ||
 
 
 ## CDS Client CDS Hooks Support
