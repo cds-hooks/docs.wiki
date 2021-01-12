@@ -14,7 +14,7 @@ This page provide a status guide to those looking to implement CDS Hooks functio
 | System      | Discovery |patient-view|order-select|order-sign|appointment-book|encounter-start|encounter-discharge| Comment |
 | ------      | --------- |----|----|----|----|----|----|----|
 | Example     |    1.0    |1.0 | -- |STU |    |    |    | 1.0 support in v21.7.0. STU support in sandbox. |
-| Allscripts  |           |    |    |    |    |    |    | |
+| Allscripts  |    1.0    |1.0 |    |    |    |    |    | |
 | Athena      |           |    |    |    |    |    |    | |
 | Cerner      |           |    |    |    |    |    |    | |
 | Epic        |           |    |    |    |    |    |    | |
