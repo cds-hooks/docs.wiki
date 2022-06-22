@@ -10,13 +10,12 @@ This page provide a status guide to those looking to implement CDS Hooks functio
 
 ## CDS Client CDS Hooks Support
 
-
-| System      | Discovery |patient-view|order-select|order-sign|appointment-book|encounter-start|encounter-discharge| Comment |
-| ------      | --------- |----|----|----|----|----|----|----|
-| Example     |    1.0    |1.0 | -- |STU |    |    |    | 1.0 support in v21.7.0. STU support in sandbox. |
-| Allscripts - TW  |    1.0    |1.0 |    |    |    |    |    | |
-| Athena      |           |    |    |    |    |    |    | |
-| Cerner      |           |    |    |    |    |    |    | |
-| Epic        |           |    |    |    |    |    |    | |
-| Meditech    |           |    |    |    |    |    |    | |
-| etc...      |           |    |    |    |    |    |    | |
+| System      | Supported hooks? | info cards? | app launch? | suggestion types? | Comment |
+| ------      | --------------- |----|----|----|------ |
+| Example     | patient-view, order-select, order-sign, appointment book, encounter-start | x | x  | MedicationRequest.create, ServiceRequest.Update | 1.0 support in v21.7.0. STU support in sandbox. |
+| Allscripts - TW  | patient-view, order-sign |  |  |  |    |
+| Athena      |           |    |    |    |    |
+| Cerner      |           |    |    |    |    |
+| Epic        | patient-view, order-select, order-sign |x|x|Condition.create, MedicationRequest.create, MedicationRequest.delete, ProcedureRequest.create (STU3), ProcedureRequest.delete (STU3), ServiceRequest.create, ServiceRequest.delete |patient-view in August 2018 <br> order-sign in Feb 2021 <br> order-select in May 2021 <br> More info:<br> - publically available @ [open.epic](https://open.epic.com/Interface/FHIR#CDSHooks), <br> - in [App Orchard](https://apporchard.epic.com/Article/Index?docId=cds-hooks) (requires account) |
+| Meditech    |           |    |    |    |    |
+| etc...      |           |    |    |    |    |
