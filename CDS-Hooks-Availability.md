@@ -5,6 +5,7 @@ This page provide a status guide to those looking to implement CDS Hooks functio
 | System      | Required Hooks|Required prefetch template|In Prod?|Includes SMART app?|Suggestion resource types| Comment |
 | ------      |----|----|----|----|----|----|
 | Example     |order-sign or order-select | Practitioner{{userId}} |Yes|Yes|ServiceRequest||
+| InterSystems ||  | | | |We have implemented a general CDS Hooks Service Provider platform in line with the "current" specification. It supports all the standard hooks, "info" cards, and "create" actions on any resource type. We also have a tool to author services. For more information feel free to reach out to frank.pandolfe@intersystems.com|
 | etc... | |  | | | ||
 
 
