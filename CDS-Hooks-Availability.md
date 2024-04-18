@@ -14,7 +14,7 @@ This page provide a status guide to those looking to implement CDS Hooks functio
 | System      | Supported hooks? | info cards? | app launch? | suggestion types? | Comment |
 | ------      | --------------- |----|----|----|------ |
 | Example     | patient-view, order-select, order-sign, appointment book, encounter-start | x | x  | MedicationRequest.create, ServiceRequest.Update | 1.0 support in v21.7.0. STU support in sandbox. |
-| Allscripts - TW  | patient-view, order-sign |  |  |  |    |
+| Altera - TouchWorks | patient-view, order-sign |  |  |  |    |
 | Athena      |           |    |    |    |    |
 | Cerner      | patient-view ([limited release](https://wiki.cerner.com/display/OpenDevRN/Clinical+Decision+Support+Hooks+2021_07_15)) | X | ? |    | See link.   |
 | CorroHealth (T-System) - EV  |  patient-view, order-sign |  x  |  x  |    | STU3 & R4; CDS Hooks for PAMA support   |
