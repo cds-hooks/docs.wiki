@@ -1,5 +1,5 @@
 This page provide a status guide to those looking to implement CDS Hooks functionality. If you have knowledge of a system's support for CDS Hooks, please edit this page!
-
+--> all localized version will be ??
 ## CDS Service CDS Hooks Support
 
 | System      | Required Hooks|Required prefetch template|In Prod?|Includes SMART app?|Suggestion resource types| Comment |
