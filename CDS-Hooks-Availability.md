@@ -25,6 +25,6 @@ This page provide a status guide to those looking to implement CDS Hooks functio
 
 ## CDS Client Implementations
 
-Have you implemented CDS Hooks? Are you particularly proud of your work? Did you learn some lessons that could benefit others? Share here!
+Have you implemented CDS Hooks? Are you particularly proud of your work? Did you learn some lessons that could benefit others? Share it with the community by proposing updates to the [Best Practices](https://cds-hooks.org/best-practices/) page!
 
 
