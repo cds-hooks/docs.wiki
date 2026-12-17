@@ -18,7 +18,7 @@ This page provide a status guide to those looking to implement CDS Hooks functio
 | Athena      | [API documentation](https://docs.athenahealth.com/api/guides/cds-hooks-solution)          |    |    |    |    |
 | Cerner      | patient-view ([limited release](https://wiki.cerner.com/display/OpenDevRN/Clinical+Decision+Support+Hooks+2021_07_15)) | X | ? |    | See link.   |
 | CorroHealth (T-System) - EV  |  patient-view, order-sign |  x  |  x  |    | STU3 & R4; CDS Hooks for PAMA support   |
-| Epic        | patient-view, order-select, order-sign |x|x|Condition.create, MedicationRequest.create, MedicationRequest.delete, ProcedureRequest.create (STU3), ProcedureRequest.delete (STU3), ServiceRequest.create, ServiceRequest.delete |patient-view in August 2018 <br> order-sign in Feb 2021 <br> order-select in May 2021 <br> More info:<br> - publically available @ [open.epic](https://open.epic.com/Interface/FHIR#CDSHooks), <br> - in [fhir.epic.com](https://fhir.epic.com/Documentation?docId=cds-hooks) |
+| Epic        | patient-view, order-select, order-sign, medication-refill |x|x|Condition.create, MedicationRequest.create, MedicationRequest.delete, ProcedureRequest.create (STU3), ProcedureRequest.delete (STU3), ServiceRequest.create, ServiceRequest.delete |patient-view in August 2018 <br> order-sign in Feb 2021 <br> order-select in May 2021 <br> More info:<br> - publically available @ [open.epic](https://open.epic.com/Interface/FHIR#CDSHooks), <br> - in [fhir.epic.com](https://fhir.epic.com/Documentation?docId=cds-hooks) |
 | Meditech    | order-sgin, appointment-book |  x  |  x  | document-sign   | Part of our CRD implementation |
 | etc...      |           |    |    |    |    |
 
